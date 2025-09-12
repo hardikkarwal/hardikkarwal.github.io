@@ -2,14 +2,63 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Welcome to My GitHub Page</title>
-  <style>
-    body { font-family: Arial, sans-serif; text-align: center; padding: 50px; }
-    h1 { color: #007acc; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hardik Karwal | Portfolio</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Hello, I'm Hardik 👋</h1>
-  <p>Welcome to my personal GitHub Page!</p>
+  <header>
+    <nav>
+      <h1>Hardik Karwal</h1>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="hero">
+    <h2>👋 Hi, I'm Hardik</h2>
+    <p>Node.js Backend Lead • Full-Stack Engineer • Tech Enthusiast</p>
+    <a href="#projects" class="btn">View My Work</a>
+  </section>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p>
+      I'm a backend engineer passionate about building scalable, performant APIs 
+      and leading technical teams. I work with Node.js, TypeScript, and modern web technologies.
+    </p>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="project-grid">
+      <div class="project-card">
+        <h3>Marketplace API</h3>
+        <p>Scalable API using NestJS, TypeORM, PostgreSQL.</p>
+      </div>
+      <div class="project-card">
+        <h3>Admin Dashboard</h3>
+        <p>Angular + Tailwind based dashboard with role-based access.</p>
+      </div>
+      <div class="project-card">
+        <h3>JWT Auth System</h3>
+        <p>Secure authentication with refresh tokens & RBAC.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <p>Email: <a href="mailto:your.email@example.com">your.email@example.com</a></p>
+    <p>GitHub: <a href="https://github.com/your-username" target="_blank">github.com/your-username</a></p>
+    <p>LinkedIn: <a href="https://linkedin.com/in/your-link" target="_blank">linkedin.com/in/your-link</a></p>
+  </section>
+
+  <footer>
+    <p>© 2025 Hardik Karwal | Built with ❤️ on GitHub Pages</p>
+  </footer>
 </body>
 </html>
