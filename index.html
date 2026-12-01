@@ -1,64 +1,600 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hardik Karwal | Portfolio</title>
+  <title>Hardik Karwal · Engineering Lead & Senior Software Engineer</title>
+  <meta name="description" content="Hardik Karwal is an Engineering Lead and Senior Software Engineer with 7+ years building scalable backend, full-stack and mobile systems with Node.js, TypeScript, NestJS, React, Angular, AWS and Azure.">
+  <meta name="author" content="Hardik Karwal">
+  <meta name="theme-color" content="#0b0d10">
+  <link rel="canonical" href="https://hardikkarwal.github.io/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hardik Karwal · Engineering Lead">
+  <meta property="og:description" content="7+ years designing and shipping scalable backend, full-stack and mobile systems.">
+  <meta property="og:url" content="https://hardikkarwal.github.io/">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d10'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='30' fill='%235eead4'%3Ehk%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+
+  <script>
+    // Apply saved theme before paint to avoid a flash.
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Hardik Karwal",
+    "jobTitle": "Engineering Lead / Senior Software Engineer",
+    "url": "https://hardikkarwal.github.io/",
+    "email": "mailto:hardikkarwal97@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Chandigarh", "addressCountry": "IN" },
+    "alumniOf": "Chandigarh Group of Colleges",
+    "sameAs": ["https://www.linkedin.com/in/hardik-karwal", "https://github.com/hardikkarwal"]
+  }
+  </script>
 </head>
 <body>
-  <header>
-    <nav>
-      <h1>Hardik Karwal</h1>
-      <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
 
-  <section id="hero">
-    <h2>👋 Hi, I'm Hardik</h2>
-    <p>Engineering Lead • Backend Lead • Senior Full-Stack Engineer • Tech Enthusiast</p>
-    <a style="margin-top:2px;" href="#projects" class="btn">View My Work</a>
-  </section>
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="logo" aria-label="Hardik Karwal, back to top">
+        <span class="logo-mark">hk</span><span class="logo-dot">.</span>
+      </a>
 
-  <section id="about">
-    <h2>About Me</h2>
-    <p>
-      I'm a backend engineer passionate about building scalable, performant APIs 
-      and leading technical teams. I work with Node.js, TypeScript, and modern web technologies.
-    </p>
-  </section>
+      <nav aria-label="Primary">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#approach">Approach</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
 
-  <section id="projects">
-    <h2>Projects</h2>
-    <div class="project-grid">
-      <div class="project-card">
-        <h3>Marketplace API</h3>
-        <p>Scalable API using NestJS, TypeORM, PostgreSQL.</p>
-      </div>
-      <div class="project-card">
-        <h3>Admin Dashboard</h3>
-        <p>Angular + Tailwind based dashboard with role-based access.</p>
-      </div>
-      <div class="project-card">
-        <h3>JWT Auth System</h3>
-        <p>Secure authentication with refresh tokens & RBAC.</p>
+      <div class="nav-actions">
+        <button class="kbd-btn" id="open-palette" aria-label="Open command menu">
+          <span>Search</span><kbd id="kbd-hint">Ctrl K</kbd>
+        </button>
+        <button class="icon-btn" id="theme-toggle" aria-label="Toggle colour theme">
+          <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span>
+        </button>
       </div>
     </div>
-  </section>
+  </header>
 
-  <section id="contact">
-    <h2>Contact Me</h2>
-    <p>Email: <a href="mailto:your.email@example.com">hardik.karwal@gmail.com</a></p>
-    <p>GitHub: <a href="https://github.com/your-username" target="_blank">github.com/hardikkarwal</a></p>
-    <p>LinkedIn: <a href="https://linkedin.com/in/your-link" target="_blank">linkedin.com/in/hardik-karwal</a></p>
-  </section>
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero container" id="top">
+      <div class="hero-copy">
+        <a href="#experience" class="status-pill reveal">
+          <span class="pulse" aria-hidden="true"></span>
+          Engineering Lead at <strong>Vendfox Solutions</strong>
+        </a>
 
-  <footer>
-    <p>© 2025 Hardik Karwal | Built with ❤️ on GitHub Pages</p>
+        <h1 class="reveal">
+          Hi, I'm Hardik.<br>
+          I build <span class="rotator" aria-live="polite"><span id="rotator-text">backend systems</span><span class="caret" aria-hidden="true"></span></span><br>
+          <span class="muted">that hold up in production.</span>
+        </h1>
+
+        <p class="lead reveal">
+          Engineering Lead and Senior Software Engineer with <strong>7+ years</strong> designing,
+          building and shipping backend, full-stack and mobile products across SaaS, e-commerce,
+          consumer and healthcare. I care about clean APIs, sound permissions, real test coverage,
+          and teams that ship without drama.
+        </p>
+
+        <div class="hero-cta reveal">
+          <a href="Hardik_Karwal_Resume.pdf" class="btn btn-primary" download>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Download résumé
+          </a>
+          <a href="#contact" class="btn btn-ghost">Get in touch <span aria-hidden="true">→</span></a>
+        </div>
+
+        <ul class="hero-meta reveal" aria-label="Quick facts">
+          <li>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            Chandigarh, India · Remote
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span id="local-time">IST</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Open to senior / lead roles
+          </li>
+        </ul>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="terminal" role="img" aria-label="Terminal window showing a profile summary as JSON">
+          <div class="terminal-bar">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span class="terminal-title">~/hardik — zsh</span>
+          </div>
+          <pre class="terminal-body"><code id="terminal-code"></code><span class="t-caret" aria-hidden="true"></span></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section class="container stats" aria-label="Highlights">
+      <div class="stat reveal"><span class="stat-num" data-count="7" data-suffix="+">0</span><span class="stat-label">years shipping production software</span></div>
+      <div class="stat reveal"><span class="stat-num" data-count="40" data-suffix="%">0</span><span class="stat-label">faster API responses under peak load</span></div>
+      <div class="stat reveal"><span class="stat-num" data-count="25" data-suffix="%">0</span><span class="stat-label">cut in cloud server costs</span></div>
+      <div class="stat reveal"><span class="stat-num" data-count="160" data-suffix="+">0</span><span class="stat-label">integration tests on a single API</span></div>
+      <div class="stat reveal"><span class="stat-num" data-count="6" data-suffix="">0</span><span class="stat-label">engineers led and mentored</span></div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section container" id="experience">
+      <div class="section-head reveal">
+        <p class="eyebrow"><span>01</span> Experience</p>
+        <h2>Six companies, one through-line: systems that scale.</h2>
+        <p class="section-sub">From trainee to engineering lead. Pick a role to see what I actually shipped there.</p>
+      </div>
+
+      <div class="exp reveal">
+        <div class="exp-tabs" role="tablist" aria-label="Companies" aria-orientation="vertical">
+          <button role="tab" id="tab-vendfox" aria-controls="panel-vendfox" aria-selected="true" tabindex="0">
+            <span class="tab-co">Vendfox Solutions</span><span class="tab-yr">2025 — Now</span>
+          </button>
+          <button role="tab" id="tab-mse" aria-controls="panel-mse" aria-selected="false" tabindex="-1">
+            <span class="tab-co">MSE Technology</span><span class="tab-yr">2024 — 2025</span>
+          </button>
+          <button role="tab" id="tab-photon" aria-controls="panel-photon" aria-selected="false" tabindex="-1">
+            <span class="tab-co">Photon Interactive</span><span class="tab-yr">2024</span>
+          </button>
+          <button role="tab" id="tab-leaves" aria-controls="panel-leaves" aria-selected="false" tabindex="-1">
+            <span class="tab-co">LeavesTech</span><span class="tab-yr">2022 — 2023</span>
+          </button>
+          <button role="tab" id="tab-stragure" aria-controls="panel-stragure" aria-selected="false" tabindex="-1">
+            <span class="tab-co">Stragure Software</span><span class="tab-yr">2021 — 2022</span>
+          </button>
+          <button role="tab" id="tab-avalon" aria-controls="panel-avalon" aria-selected="false" tabindex="-1">
+            <span class="tab-co">Avalon Information Systems</span><span class="tab-yr">2019 — 2021</span>
+          </button>
+          <span class="exp-indicator" aria-hidden="true"></span>
+        </div>
+
+        <div class="exp-panels">
+          <article role="tabpanel" id="panel-vendfox" aria-labelledby="tab-vendfox" tabindex="0">
+            <header>
+              <h3>Engineering Lead · Senior Software Engineer <span class="at">@ Vendfox Solutions</span></h3>
+              <p class="exp-meta"><span data-start="2025-10">Oct 2025 — Present</span> · Remote (Sweden)</p>
+              <p class="exp-project">Care of Cars (SaaS for car workshops) · Vulpes Admin Panel (internal multi-product console)</p>
+            </header>
+            <ul class="exp-list">
+              <li>Built core backend modules for Care of Cars: <strong>Fortnox accounting (ERP) sync</strong>, booking and scheduling endpoints, and an <strong>event-driven email &amp; SMS notification</strong> system.</li>
+              <li>Implemented fine-grained <strong>SpiceDB permissions</strong> with guarded super-admin impersonation, so support staff can safely act inside customer organisations.</li>
+              <li>Shipped <strong>native Android and iOS apps</strong> from the React web app with Capacitor 8, adding a biometric app lock, vehicle photo capture and native file sharing for exports.</li>
+              <li>Built the <strong>Vulpes admin API from scratch</strong>: one configuration-driven backend managing multiple products, with resilient service-account connectors (caching, retries, auto re-login).</li>
+              <li>Designed a <strong>dual-source permission layer</strong> (Postgres and SpiceDB, compared side by side) for a safe per-environment migration, plus an audit trail with masked sensitive fields.</li>
+              <li>Covered the API with <strong>160+ Vitest tests</strong> against embedded Postgres, with typed error handling and TypeBox schemas throughout.</li>
+            </ul>
+            <ul class="tags"><li>TypeScript</li><li>Node.js</li><li>React</li><li>Capacitor</li><li>PostgreSQL</li><li>SpiceDB</li><li>Vitest</li><li>TypeBox</li><li>Fortnox</li></ul>
+          </article>
+
+          <article role="tabpanel" id="panel-mse" aria-labelledby="tab-mse" tabindex="0" hidden>
+            <header>
+              <h3>Engineering Lead · Senior Full Stack Engineer <span class="at">@ MSE Technology</span></h3>
+              <p class="exp-meta">Oct 2024 — Sep 2025 · Dubai</p>
+              <p class="exp-project">Pampers Club Rewards App</p>
+            </header>
+            <ul class="exp-list">
+              <li>Led development of the <strong>Pampers Club Rewards App</strong>, deployed across multiple regions.</li>
+              <li>Architected scalable Node.js services on Azure, <strong>reducing server costs by 25%</strong>.</li>
+              <li>Set up CI/CD pipelines with automated Jest testing, <strong>cutting release cycles from 2 weeks to 3 days</strong>.</li>
+              <li>Mentored a team of <strong>6 engineers</strong> and introduced a standard Git branching strategy.</li>
+            </ul>
+            <ul class="tags"><li>Node.js</li><li>Azure</li><li>Jest</li><li>CI/CD</li><li>Team Leadership</li></ul>
+          </article>
+
+          <article role="tabpanel" id="panel-photon" aria-labelledby="tab-photon" tabindex="0" hidden>
+            <header>
+              <h3>Senior Software Engineer <span class="at">@ Photon Interactive</span></h3>
+              <p class="exp-meta">Jan 2024 — Sep 2024 · Bangalore</p>
+              <p class="exp-project">Rise Cannabis (US retail e-commerce platform)</p>
+            </header>
+            <ul class="exp-list">
+              <li>Led the move to a <strong>headless, serverless architecture</strong> on AWS Lambda and API Gateway.</li>
+              <li>Designed <strong>AWS Cognito User Pools</strong> with custom authentication flows, improving security and sign-in experience.</li>
+              <li>Integrated Contentful (headless CMS) with Algolia for dynamic product and content indexing, <strong>improving search performance by 50%</strong>.</li>
+              <li>Built custom Product Detail and Product Listing Page logic for flexible merchandising and personalisation.</li>
+              <li>Optimised GraphQL APIs and PostgreSQL queries, <strong>improving response times by 40%</strong> under peak load.</li>
+            </ul>
+            <ul class="tags"><li>AWS Lambda</li><li>API Gateway</li><li>Cognito</li><li>GraphQL</li><li>PostgreSQL</li><li>Contentful</li><li>Algolia</li></ul>
+          </article>
+
+          <article role="tabpanel" id="panel-leaves" aria-labelledby="tab-leaves" tabindex="0" hidden>
+            <header>
+              <h3>Backend Lead · Backend Developer <span class="at">@ LeavesTech</span></h3>
+              <p class="exp-meta">Sep 2022 — Dec 2023 · Pune</p>
+              <p class="exp-project">Rise Cannabis (US retail e-commerce platform)</p>
+            </header>
+            <ul class="exp-list">
+              <li>Led backend development for the platform.</li>
+              <li>Broke legacy monolithic APIs into <strong>modular Node.js microservices</strong>, laying the groundwork for serverless adoption.</li>
+              <li>Introduced AWS CloudWatch monitoring and API Gateway logging, <strong>reducing downtime by 35%</strong>.</li>
+              <li>Integrated Algolia for real-time product discovery and filtering.</li>
+            </ul>
+            <ul class="tags"><li>Node.js</li><li>Microservices</li><li>CloudWatch</li><li>API Gateway</li><li>Algolia</li></ul>
+          </article>
+
+          <article role="tabpanel" id="panel-stragure" aria-labelledby="tab-stragure" tabindex="0" hidden>
+            <header>
+              <h3>Software Engineer <span class="at">@ Stragure Software Technologies</span></h3>
+              <p class="exp-meta">Jun 2021 — Sep 2022 · Bengaluru</p>
+              <p class="exp-project">Rise Cannabis (US retail e-commerce platform)</p>
+            </header>
+            <ul class="exp-list">
+              <li>Built new features for the platform's backend and storefront.</li>
+              <li>Implemented <strong>API versioning</strong> to keep existing clients working during new feature rollouts.</li>
+              <li>Optimised backend data requests, improving overall performance.</li>
+            </ul>
+            <ul class="tags"><li>Node.js</li><li>REST APIs</li><li>API versioning</li><li>Performance</li></ul>
+          </article>
+
+          <article role="tabpanel" id="panel-avalon" aria-labelledby="tab-avalon" tabindex="0" hidden>
+            <header>
+              <h3>Software Developer Trainee <span class="at">@ Avalon Information Systems</span></h3>
+              <p class="exp-meta">Jun 2019 — Jun 2021 · New Delhi</p>
+              <p class="exp-project">Manyata for Mothers Assessment Program</p>
+            </header>
+            <ul class="exp-list">
+              <li>Built an <strong>assessment platform for maternity hospitals</strong> with multiple user roles, using Angular and Node.js.</li>
+              <li>Integrated a <strong>payment gateway</strong> for hospital assessment fees.</li>
+              <li>Designed an admin panel with <strong>real-time charts</strong> for monitoring assessments and hospital performance.</li>
+              <li>Set up automated email notifications and reports with Nodemailer (SMTP).</li>
+              <li>Contributed to database schema design for data integrity and scalability.</li>
+            </ul>
+            <ul class="tags"><li>Angular</li><li>Node.js</li><li>Payments</li><li>Charts</li><li>Nodemailer</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SELECTED WORK ============ -->
+    <section class="section container" id="work">
+      <div class="section-head reveal">
+        <p class="eyebrow"><span>02</span> Selected work</p>
+        <h2>Problems worth talking about.</h2>
+        <p class="section-sub">A few systems I designed or led, told as problem, approach and outcome.</p>
+      </div>
+
+      <div class="work-filters reveal" role="group" aria-label="Filter projects">
+        <button class="chip is-active" data-filter="all" aria-pressed="true">All</button>
+        <button class="chip" data-filter="saas" aria-pressed="false">SaaS</button>
+        <button class="chip" data-filter="ecommerce" aria-pressed="false">E-commerce</button>
+        <button class="chip" data-filter="mobile" aria-pressed="false">Mobile</button>
+        <button class="chip" data-filter="leadership" aria-pressed="false">Leadership</button>
+      </div>
+
+      <div class="work-grid">
+        <article class="card work-card reveal" data-cats="saas mobile">
+          <div class="card-top">
+            <span class="card-kicker">Vendfox · 2025 — Now</span>
+            <span class="card-metric">160+ tests</span>
+          </div>
+          <h3>Care of Cars</h3>
+          <p class="card-desc">SaaS for car workshops: bookings, scheduling, accounting sync and notifications, on web, Android and iOS.</p>
+          <details>
+            <summary>Read the case study</summary>
+            <dl class="case">
+              <dt>Problem</dt>
+              <dd>Workshops needed bookings, invoicing and customer messaging in one place, and support staff needed to help customers without broad, risky access.</dd>
+              <dt>Approach</dt>
+              <dd>Fortnox ERP sync, event-driven email/SMS, SpiceDB fine-grained permissions with guarded super-admin impersonation, and native apps via Capacitor 8 with biometric lock and photo capture.</dd>
+              <dt>Outcome</dt>
+              <dd>One codebase serving web, Android and iOS; support can act safely inside customer orgs; API backed by 160+ integration tests.</dd>
+            </dl>
+          </details>
+          <ul class="tags"><li>Node.js</li><li>React</li><li>Capacitor</li><li>SpiceDB</li></ul>
+        </article>
+
+        <article class="card work-card reveal" data-cats="saas">
+          <div class="card-top">
+            <span class="card-kicker">Vendfox · 2025 — Now</span>
+            <span class="card-metric">Safe SpiceDB migration</span>
+          </div>
+          <h3>Vulpes Admin Panel</h3>
+          <p class="card-desc">An internal console that manages several products through one configuration-driven API.</p>
+          <details>
+            <summary>Read the case study</summary>
+            <dl class="case">
+              <dt>Problem</dt>
+              <dd>Every product had its own admin tooling, and moving permissions to SpiceDB risked locking people out.</dd>
+              <dt>Approach</dt>
+              <dd>Built the API from scratch with resilient service-account connectors (caching, retries, auto re-login). Ran Postgres and SpiceDB permissions side by side and compared results, enabling migration per environment.</dd>
+              <dt>Outcome</dt>
+              <dd>One API for many products, a safe migration path, and an audit trail with masked sensitive fields.</dd>
+            </dl>
+          </details>
+          <ul class="tags"><li>TypeScript</li><li>PostgreSQL</li><li>SpiceDB</li><li>TypeBox</li></ul>
+        </article>
+
+        <article class="card work-card reveal" data-cats="leadership mobile">
+          <div class="card-top">
+            <span class="card-kicker">MSE Technology · 2024 — 2025</span>
+            <span class="card-metric">2 wks → 3 days</span>
+          </div>
+          <h3>Pampers Club Rewards</h3>
+          <p class="card-desc">A multi-region consumer rewards app for a global brand, built by a team I led.</p>
+          <details>
+            <summary>Read the case study</summary>
+            <dl class="case">
+              <dt>Problem</dt>
+              <dd>Slow, manual releases and rising infrastructure spend across regions.</dd>
+              <dt>Approach</dt>
+              <dd>Re-architected Node.js services on Azure, built CI/CD with automated Jest suites, and standardised the team's Git branching strategy.</dd>
+              <dt>Outcome</dt>
+              <dd>Server costs down 25%, release cycle cut from two weeks to three days, and a team of 6 engineers mentored.</dd>
+            </dl>
+          </details>
+          <ul class="tags"><li>Node.js</li><li>Azure</li><li>Jest</li><li>CI/CD</li></ul>
+        </article>
+
+        <article class="card work-card reveal" data-cats="ecommerce">
+          <div class="card-top">
+            <span class="card-kicker">2021 — 2024 · three companies</span>
+            <span class="card-metric">−40% latency</span>
+          </div>
+          <h3>Rise Cannabis Platform</h3>
+          <p class="card-desc">A US retail e-commerce platform I worked on for three years, from engineer to backend lead to senior engineer.</p>
+          <details>
+            <summary>Read the case study</summary>
+            <dl class="case">
+              <dt>Problem</dt>
+              <dd>A monolithic backend with slow search, limited observability and peak-load slowdowns.</dd>
+              <dt>Approach</dt>
+              <dd>Monolith → Node.js microservices → headless serverless on AWS Lambda. Cognito custom auth flows, Contentful + Algolia indexing, CloudWatch monitoring, GraphQL and SQL tuning.</dd>
+              <dt>Outcome</dt>
+              <dd>Search 50% faster, API responses 40% faster at peak, and downtime down 35%.</dd>
+            </dl>
+          </details>
+          <ul class="tags"><li>AWS Lambda</li><li>GraphQL</li><li>Algolia</li><li>Cognito</li></ul>
+        </article>
+
+        <article class="card work-card reveal" data-cats="saas">
+          <div class="card-top">
+            <span class="card-kicker">Avalon · 2019 — 2021</span>
+            <span class="card-metric">Healthcare</span>
+          </div>
+          <h3>Manyata for Mothers</h3>
+          <p class="card-desc">An assessment program for maternity hospitals with role-based access, payments and live dashboards.</p>
+          <details>
+            <summary>Read the case study</summary>
+            <dl class="case">
+              <dt>Problem</dt>
+              <dd>Hospitals were assessed on paper, with no live view of progress or performance.</dd>
+              <dt>Approach</dt>
+              <dd>Angular frontend and Node.js backend with multiple user roles, a payment gateway for assessment fees, SMTP reporting and an admin panel with real-time charts.</dd>
+              <dt>Outcome</dt>
+              <dd>A full digital assessment workflow, and my first end-to-end production system.</dd>
+            </dl>
+          </details>
+          <ul class="tags"><li>Angular</li><li>Node.js</li><li>Payments</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section container" id="skills">
+      <div class="section-head reveal">
+        <p class="eyebrow"><span>03</span> Toolbox</p>
+        <h2>Tools I reach for, and where I've used them.</h2>
+        <p class="section-sub">Hover or tap a skill to see where I've used it in production.</p>
+      </div>
+
+      <div class="skills reveal">
+        <div class="skill-groups">
+          <div class="skill-group">
+            <h3>Languages</h3>
+            <ul>
+              <li><button class="skill" data-used="Vendfox, MSE, Photon, LeavesTech">TypeScript</button></li>
+              <li><button class="skill" data-used="Every role since 2019">JavaScript</button></li>
+              <li><button class="skill" data-used="Vendfox, Photon, LeavesTech, Stragure, Avalon">SQL</button></li>
+              <li><button class="skill" data-used="Frontend work across web products">HTML &amp; CSS</button></li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Backend</h3>
+            <ul>
+              <li><button class="skill" data-used="Every role since 2019">Node.js</button></li>
+              <li><button class="skill" data-used="Production REST APIs">Express.js</button></li>
+              <li><button class="skill" data-used="Production APIs &amp; services">NestJS</button></li>
+              <li><button class="skill" data-used="Photon (AWS Lambda + API Gateway)">Serverless</button></li>
+              <li><button class="skill" data-used="Photon">GraphQL</button></li>
+              <li><button class="skill" data-used="LeavesTech (monolith → microservices)">Microservices</button></li>
+              <li><button class="skill" data-used="Vendfox">Event-driven</button></li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Frontend &amp; mobile</h3>
+            <ul>
+              <li><button class="skill" data-used="Vendfox">React</button></li>
+              <li><button class="skill" data-used="Avalon (Manyata for Mothers)">Angular</button></li>
+              <li><button class="skill" data-used="Vendfox (Android & iOS)">Capacitor</button></li>
+              <li><button class="skill" data-used="Photon">Contentful</button></li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Data &amp; search</h3>
+            <ul>
+              <li><button class="skill" data-used="Vendfox, Photon">PostgreSQL</button></li>
+              <li><button class="skill" data-used="Production relational databases">MySQL</button></li>
+              <li><button class="skill" data-used="Serverless data stores on AWS">DynamoDB</button></li>
+              <li><button class="skill" data-used="LeavesTech, Photon">Algolia</button></li>
+              <li><button class="skill" data-used="Search &amp; indexing">Elasticsearch</button></li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Cloud &amp; DevOps</h3>
+            <ul>
+              <li><button class="skill" data-used="Photon, LeavesTech (Lambda, API Gateway, S3, CloudWatch, Cognito)">AWS</button></li>
+              <li><button class="skill" data-used="MSE">Azure</button></li>
+              <li><button class="skill" data-used="Containerised services &amp; local environments">Docker</button></li>
+              <li><button class="skill" data-used="CI/CD pipelines with automated tests">GitHub Actions</button></li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Security &amp; quality</h3>
+            <ul>
+              <li><button class="skill" data-used="Vendfox">SpiceDB</button></li>
+              <li><button class="skill" data-used="Photon">AWS Cognito</button></li>
+              <li><button class="skill" data-used="Vendfox, Avalon">RBAC</button></li>
+              <li><button class="skill" data-used="Vendfox">Vitest</button></li>
+              <li><button class="skill" data-used="MSE">Jest</button></li>
+              <li><button class="skill" data-used="Vendfox">TypeBox</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="skill-readout" aria-live="polite">
+          <p class="readout-label">Where I've used it</p>
+          <p class="readout-name" id="readout-name">Pick a skill</p>
+          <p class="readout-where" id="readout-where">Each one is tied to a real role, not just a keyword list.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ APPROACH ============ -->
+    <section class="section container" id="approach">
+      <div class="section-head reveal">
+        <p class="eyebrow"><span>04</span> How I work</p>
+        <h2>What a team gets with me.</h2>
+      </div>
+
+      <div class="approach-grid">
+        <div class="card approach reveal">
+          <span class="approach-n">/01</span>
+          <h3>Design before code</h3>
+          <p>Clear boundaries, typed contracts and boring, predictable APIs. I write down the trade-offs before we commit to one.</p>
+        </div>
+        <div class="card approach reveal">
+          <span class="approach-n">/02</span>
+          <h3>Security by default</h3>
+          <p>Fine-grained permissions, audit trails and masked data from day one, not bolted on after an incident.</p>
+        </div>
+        <div class="card approach reveal">
+          <span class="approach-n">/03</span>
+          <h3>Tests that earn their keep</h3>
+          <p>Integration tests against real databases, CI that blocks bad merges, and releases measured in days, not weeks.</p>
+        </div>
+        <div class="card approach reveal">
+          <span class="approach-n">/04</span>
+          <h3>Grow the people</h3>
+          <p>Thoughtful code reviews, sprint planning that holds, and mentoring that turns good engineers into owners.</p>
+        </div>
+      </div>
+
+      <div class="edu reveal">
+        <div class="edu-item">
+          <p class="edu-k">Education</p>
+          <p class="edu-v">B.Tech, Computer Science &amp; Engineering</p>
+          <p class="edu-s">Chandigarh Group of Colleges · 2015 — 2019 · CGPA 7.91/10</p>
+        </div>
+        <div class="edu-item">
+          <p class="edu-k">Certifications</p>
+          <p class="edu-v">HackerRank Problem Solving</p>
+          <p class="edu-s">Basic · Intermediate</p>
+        </div>
+        <div class="edu-item">
+          <p class="edu-k">Ways of working</p>
+          <p class="edu-v">Agile / Scrum, remote-first</p>
+          <p class="edu-s">Comfortable across Europe, Middle East &amp; India time zones</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section container" id="contact">
+      <div class="contact card reveal">
+        <p class="eyebrow"><span>05</span> Contact</p>
+        <h2>Have a hard backend problem or a team that needs a lead?</h2>
+        <p class="section-sub">I'm happy to talk about senior engineering and engineering-lead roles, or just swap notes on architecture.</p>
+
+        <div class="contact-actions">
+          <button class="email-copy" id="copy-email" data-email="hardikkarwal97@gmail.com">
+            <span class="email-text">hardikkarwal97@gmail.com</span>
+            <span class="email-hint" id="copy-hint">Click to copy</span>
+          </button>
+          <a class="btn btn-primary" href="mailto:hardikkarwal97@gmail.com?subject=Hello%20Hardik">Send an email</a>
+        </div>
+
+        <ul class="socials">
+          <li>
+            <a href="https://www.linkedin.com/in/hardik-karwal" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4v-11Z"/></svg>
+              LinkedIn
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/hardikkarwal" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+              GitHub
+            </a>
+          </li>
+          <li>
+            <a href="Hardik_Karwal_Resume.pdf" download>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Zm0 0v6h6M8 13h8M8 17h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Résumé (PDF)
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Hardik Karwal. Hand-built with HTML, CSS and vanilla JS.</p>
+      <p class="footer-hint">Tip: press <kbd>/</kbd> or <kbd id="kbd-hint-2">Ctrl K</kbd> to jump anywhere.</p>
+      <a href="#top" class="to-top">Back to top ↑</a>
+    </div>
   </footer>
+
+  <!-- ============ COMMAND PALETTE ============ -->
+  <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Command menu" hidden>
+    <div class="palette-backdrop" data-close></div>
+    <div class="palette-box">
+      <div class="palette-search">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="palette-input" type="text" placeholder="Type a command or search…" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list">
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="palette-list" id="palette-list" role="listbox"></ul>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js" defer></script>
 </body>
 </html>
